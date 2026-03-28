@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>السيرة الذاتية - عبدالعزيز متعب الهديان</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #f0f5f2;
+    color: #1a1a1a;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+  .cv { max-width: 860px; margin: 0 auto; }
+ 
+  .header {
+    background: #fff;
+    border: 0.5px solid #c8e6d8;
+    border-radius: 16px;
+    padding: 2rem 2.5rem 1.5rem;
+    margin-bottom: 1.25rem;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+  }
+  .header:hover { box-shadow: 0 8px 28px rgba(29,158,117,0.10); }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 6px; height: 100%;
+    background: linear-gradient(180deg,#5DCAA5,#1D9E75);
+    border-radius: 0 16px 16px 0;
+  }
+  .name {
+    font-size: 30px;
+    font-weight: 600;
+    color: #0d3d2a;
+    margin-bottom: 0.75rem;
+  }
+  .contact-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    color: #444;
+    cursor: pointer;
+    padding: 6px 13px;
+    border-radius: 30px;
+    border: 0.5px solid #d5e8df;
+    background: #f8fdfb;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s, color 0.2s, box-shadow 0.2s;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-item:hover {
+    background: #E1F5EE;
+    border-color: #5DCAA5;
+    color: #0F6E56;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(29,158,117,0.15);
+  }
+  .contact-item:active { transform: scale(0.96); }
+  .contact-item svg { width: 15px; height: 15px; flex-shrink: 0; stroke: #1D9E75; transition: stroke 0.2s; }
+  .contact-item:hover svg { stroke: #085041; }
+ 
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .card, .card-full {
+    background: #fff;
+    border: 0.5px solid #c8e6d8;
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .card-full { margin-bottom: 1rem; }
+  .card:hover, .card-full:hover {
+    box-shadow: 0 6px 24px rgba(29,158,117,0.10);
+    transform: translateY(-2px);
+  }
+ 
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #0d3d2a;
+    margin-bottom: 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1.5px solid #d6f0e5;
+  }
+  .icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px; height: 30px;
+    border-radius: 9px;
+    background: #E1F5EE;
+    transition: background 0.2s, transform 0.25s;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .icon-wrap:hover {
+    background: #1D9E75;
+    transform: rotate(18deg) scale(1.18);
+  }
+  .icon-wrap:hover svg { stroke: #fff; }
+  .icon-wrap svg { width: 15px; height: 15px; stroke: #1D9E75; transition: stroke 0.2s; }
+ 
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .info-row:hover { background: #f0faf5; }
+  .info-row .label { color: #666; }
+  .info-row .value { color: #0d3d2a; font-weight: 500; }
+ 
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #E1F5EE;
+    color: #0F6E56;
+    font-size: 12.5px;
+    padding: 7px 14px;
+    border-radius: 30px;
+    border: 0.5px solid #9FE1CB;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s, color 0.2s, border-color 0.2s;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .badge:hover {
+    background: #1D9E75;
+    color: #fff;
+    border-color: #1D9E75;
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 5px 16px rgba(29,158,117,0.28);
+  }
+  .badge:hover svg { stroke: #fff; }
+  .badge:active { transform: scale(0.96); }
+  .badge svg { width: 13px; height: 13px; stroke: #0F6E56; transition: stroke 0.2s; flex-shrink: 0; }
+ 
+  .lang-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 8px;
+    border-bottom: 0.5px solid #e8f3ed;
+    font-size: 13.5px;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+  .lang-item:last-child { border-bottom: none; }
+  .lang-item:hover { background: #f0faf5; }
+  .lang-name { color: #0d3d2a; font-weight: 500; }
+  .lang-level {
+    background: #E1F5EE;
+    color: #0F6E56;
+    font-size: 11.5px;
+    padding: 3px 13px;
+    border-radius: 20px;
+    border: 0.5px solid #9FE1CB;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+  }
+  .lang-level:hover { background: #1D9E75; color: #fff; transform: scale(1.06); }
+ 
+  .objective-text { font-size: 13.5px; color: #555; line-height: 1.9; transition: color 0.2s; }
+  .card-full:hover .objective-text { color: #1a1a1a; }
+ 
+  .exp-item {
+    padding: 10px 8px;
+    border-bottom: 0.5px solid #e8f3ed;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-item:hover { background: #f0faf5; }
+  .exp-title { font-size: 14px; font-weight: 500; color: #0d3d2a; margin-bottom: 4px; }
+  .exp-meta { font-size: 12.5px; color: #666; display: flex; align-items: center; gap: 6px; }
+ 
+  /* Ripple */
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(29,158,117,0.22);
+    transform: scale(0);
+    animation: ripple-anim 0.55s linear;
+    pointer-events: none;
+  }
+  @keyframes ripple-anim { to { transform: scale(5); opacity: 0; } }
+ 
+  /* Tooltip */
+  .tip {
+    position: absolute;
+    bottom: calc(100% + 9px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.85);
+    background: #0d3d2a;
+    color: #fff;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.18s, transform 0.18s;
+    z-index: 20;
+  }
+  .tip::after {
+    content: '';
+    position: absolute;
+    top: 100%; left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #0d3d2a;
+  }
+  .contact-item:hover .tip { opacity: 1; transform: translateX(-50%) scale(1); }
+ 
+  /* Toast */
+  #toast {
+    position: fixed; bottom: 2rem; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #0d3d2a; color: #fff;
+    padding: 10px 24px; border-radius: 30px;
+    font-size: 13px; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s; z-index: 999;
+  }
+ 
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+    .header { padding: 1.5rem; }
+    .name { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="cv">
+ 
+  <!-- Header -->
+  <div class="header">
+    <div class="name">عبدالعزيز متعب الهديان</div>
+    <div class="contact-row">
+      <div class="contact-item" onclick="copyText('0538701390',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        0538701390
+        <span class="tip">انقر للنسخ</span>
+      </div>
+      <div class="contact-item" onclick="copyText('abdalaziiz41@gmail.com',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        abdalaziiz41@gmail.com
+        <span class="tip">انقر للنسخ</span>
+      </div>
+      <div class="contact-item" onclick="window.open('https://maps.google.com/?q=حي+الحزم+الرياض','_blank')">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        الرياض - حي الحزم
+        <span class="tip">فتح الخريطة</span>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- Objective -->
+  <div class="card-full">
+    <div class="section-title">
+      <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg></span>
+      الهدف الوظيفي
+    </div>
+    <p class="objective-text">أسعى للإلتحاق ببيئة عمل تمكنني من تطوير نفسي وتطوير المهارات العملية والمساهمة في خدمة المجتمع وتحقيق أهدافي والمساهمة في تطوير المكان الذي سوف أعمل فيه لأقصى درجات التميز.</p>
+  </div>
+ 
+  <!-- Personal + Education -->
+  <div class="grid">
+    <div class="card">
+      <div class="section-title">
+        <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        المعلومات الشخصية
+      </div>
+      <div class="info-row"><span class="label">الجنسية</span><span class="value">سعودي</span></div>
+      <div class="info-row"><span class="label">الحالة الاجتماعية</span><span class="value">أعزب</span></div>
+      <div class="info-row"><span class="label">تاريخ الميلاد</span><span class="value">1428/02/11</span></div>
+      <div class="info-row"><span class="label">مكان الميلاد</span><span class="value">الرياض</span></div>
+    </div>
+    <div class="card">
+      <div class="section-title">
+        <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+        المؤهل العلمي
+      </div>
+      <div class="exp-item">
+        <div class="exp-title">شهادة الثانوية العامة</div>
+        <div class="exp-meta" style="margin-top:4px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          الرياض
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- Experience + Courses -->
+  <div class="grid">
+    <div class="card">
+      <div class="section-title">
+        <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+        الخبرات العملية
+      </div>
+      <div class="exp-item">
+        <div class="exp-title">لدى ستاربكس - باريستا</div>
+        <div class="exp-meta">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          مدة 8 شهور
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">
+        <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+        الدورات التدريبية
+      </div>
+      <div class="exp-item">
+        <div class="exp-title">دورة تطوير الذات</div>
+        <div class="exp-meta">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          أمانة منطقة الرياض
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- Skills - all visible -->
+  <div class="card-full">
+    <div class="section-title">
+      <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+      المهـارات
+    </div>
+    <div class="badge-row">
+      <span class="badge" onclick="ripple(event,this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>
+        إجادة استخدام الحاسب الآلي
+      </span>
+      <span class="badge" onclick="ripple(event,this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        القدرة على العمل منفرداً وضمن الفريق
+      </span>
+      <span class="badge" onclick="ripple(event,this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        القدرة على التكيف في العمل ومع الزملاء
+      </span>
+      <span class="badge" onclick="ripple(event,this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 8 12 12 14 14"/></svg>
+        المحافظة على مواعيد العمل والنظام
+      </span>
+      <span class="badge" onclick="ripple(event,this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        الاستعداد التام والقابلية لأي تدريب
+      </span>
+      <span class="badge" onclick="ripple(event,this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+        السعي لتطوير الذات
+      </span>
+    </div>
+  </div>
+ 
+  <!-- Languages -->
+  <div class="card-full">
+    <div class="section-title">
+      <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10m1.4-3h7.2"/></svg></span>
+      اللغـات
+    </div>
+    <div class="lang-item"><span class="lang-name">اللغة العربية</span><span class="lang-level">اللغة الأم</span></div>
+    <div class="lang-item"><span class="lang-name">اللغة الإنجليزية</span><span class="lang-level">جيد</span></div>
+  </div>
+ 
+</div>
+ 
+<div id="toast">تم النسخ!</div>
+ 
+<script>
+  function ripple(e, el) {
+    var r = document.createElement('span');
+    r.classList.add('ripple');
+    var rect = el.getBoundingClientRect();
+    var size = Math.max(rect.width, rect.height) * 2;
+    r.style.cssText = 'width:'+size+'px;height:'+size+'px;left:'+(e.clientX-rect.left-size/2)+'px;top:'+(e.clientY-rect.top-size/2)+'px;';
+    el.appendChild(r);
+    setTimeout(function(){ r.remove(); }, 600);
+  }
+  function copyText(text, el) {
+    if (navigator.clipboard) { navigator.clipboard.writeText(text); }
+    else { var t=document.createElement('textarea'); t.value=text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    var toast = document.getElementById('toast');
+    toast.style.opacity='1'; toast.style.transform='translateX(-50%) translateY(0)';
+    setTimeout(function(){ toast.style.opacity='0'; toast.style.transform='translateX(-50%) translateY(20px)'; }, 1800);
+  }
+</script>
+</body>
+</html>
